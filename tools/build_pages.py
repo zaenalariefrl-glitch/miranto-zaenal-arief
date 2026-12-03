@@ -174,7 +174,7 @@ def build(lang):
     # The lightbox reads its caption from <b> directly now that each page has one language.
     html = html.replace("var t = b.querySelector('b [lang=\"' + root.dataset.lang + '\"]');", "var t = b.querySelector('b');")
     if prefix:
-        html = re.sub(r'((?:src|href|data-full)=")(assets/|scrollcraft\.(?:css|js))', r"\1" + prefix + r"\2", html)
+        html = re.sub(r'((?:src|href|data-full|poster)=")(assets/|scrollcraft\.(?:css|js))', r"\1" + prefix + r"\2", html)
     assert "{{" not in html, "unfilled placeholder"
     leftover = re.findall(r".{50}lang=\"(?:en|id)\">", html.replace("<html lang=\"" + lang + "\"", ""))
     assert not leftover, leftover[:3]

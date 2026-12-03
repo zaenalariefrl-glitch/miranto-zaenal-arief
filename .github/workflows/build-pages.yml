@@ -1,0 +1,37 @@
+name: Build pages
+
+# Rebuilds index.html (EN) and id/index.html (ID) from src/portfolio.html
+# whenever the source or the build script changes, then commits the result.
+on:
+  push:
+    paths:
+      - "src/**"
+      - "tools/build_pages.py"
+      - ".github/workflows/build-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build EN and ID pages
+        run: python3 tools/build_pages.py
+      - name: Commit built pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html id/index.html robots.txt sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Pages already up to date"
+          else
+            git commit -m "Build EN and ID pages from src/portfolio.html"
+            git push
+          fi
