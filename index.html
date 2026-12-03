@@ -446,6 +446,15 @@
      SIGNATURE · the record player. Scroll is the needle.
      ========================================================= */
   .close-wa { margin: var(--sc-5) 0 0; }
+  .hero-cta { margin: var(--sc-6) 0 0; }
+  .cv-btn { display: inline-flex; align-items: center; gap: 0.6em; padding: 0.75em 1.3em; border-radius: 999px; background: var(--sc-accent); color: var(--sc-accent-ink); text-decoration: none; font-size: var(--sc-t-sm); font-weight: 500; letter-spacing: 0.04em; transition: transform 0.2s, background 0.2s, color 0.2s; }
+  .cv-btn svg { width: 1.2em; height: 1.2em; flex: none; }
+  .cv-btn small { font-size: 0.72em; letter-spacing: 0.14em; opacity: 0.7; }
+  .cv-btn:hover { transform: translateY(-2px); background: var(--sc-ink); }
+  .cv-btn:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
+  .close-wa { display: flex; flex-wrap: wrap; gap: var(--sc-3); }
+  .close-wa .cv-btn--ghost { padding: 0.7em 1.2em; }
+
   .close-wa a { display: inline-flex; align-items: center; gap: 0.6em; padding: 0.7em 1.2em; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--sc-accent) 60%, transparent); color: var(--sc-ink); text-decoration: none; font-size: var(--sc-t-sm); letter-spacing: 0.04em; transition: background 0.2s, color 0.2s; }
   .close-wa a:hover { background: var(--sc-accent); color: var(--sc-accent-ink); }
   .close-wa svg, .wa-float svg { width: 1.25em; height: 1.25em; flex: none; }
@@ -595,6 +604,7 @@
           International Management, Universitas Pekalongan. Lead author of the Artificial Illusion of Knowledge (AIK) construct. Duta GenRe Indonesia 2024.
           
         </p>
+        <p class="hero-cta"><a class="cv-btn" href="assets/cv/Miranto_Zaenal_Arief_CV.pdf" download="Miranto_Zaenal_Arief_CV.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download CV<small>PDF</small></a></p>
       </div>
       <div class="sleeve-wrap">
         <div class="vinyl" aria-hidden="true"></div>
@@ -997,7 +1007,7 @@
         <span class="track-no" data-sc-cue="0 1 0 0">B4 · Liner notes</span>
         <h2 class="sc-display sc-display--lg" data-sc-cue="0 1 0 0">Researcher by method, leader by practice, and still just getting started.</h2>
         <p class="close-line" data-sc-cue="0 1 0 0">Next chapter: an academic career as a lecturer. For research, speaking, or collaboration, write to <a href="mailto:zaenalariefrl@gmail.com">zaenalariefrl@gmail.com</a></p>
-        <p class="close-wa" data-sc-cue="0 1 0 0"><a href="https://wa.me/6282253625293?text=Hello%20Miranto%2C%20I%20came%20across%20your%20portfolio%20website%20and%20would%20like%20to%20get%20in%20touch%20with%20you%20about%20a%20possible%20collaboration." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.96 9.96 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.14-1.13l-.3-.18-3.07.89.9-2.99-.2-.31a8.13 8.13 0 1 1 6.81 3.72Zm4.46-6.08c-.24-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.66 6.66 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.73 2.73 0 0 0-.85 2.03 4.74 4.74 0 0 0 1 2.52 10.85 10.85 0 0 0 4.17 3.68c1.55.67 2.16.73 2.94.61.47-.07 1.45-.59 1.66-1.17.2-.57.2-1.07.14-1.17-.06-.1-.22-.16-.46-.28Z"/></svg>Or message me on WhatsApp</a></p>
+        <p class="close-wa" data-sc-cue="0 1 0 0"><a href="https://wa.me/6282253625293?text=Hello%20Miranto%2C%20I%20came%20across%20your%20portfolio%20website%20and%20would%20like%20to%20get%20in%20touch%20with%20you%20about%20a%20possible%20collaboration." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.96 9.96 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.14-1.13l-.3-.18-3.07.89.9-2.99-.2-.31a8.13 8.13 0 1 1 6.81 3.72Zm4.46-6.08c-.24-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.66 6.66 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.73 2.73 0 0 0-.85 2.03 4.74 4.74 0 0 0 1 2.52 10.85 10.85 0 0 0 4.17 3.68c1.55.67 2.16.73 2.94.61.47-.07 1.45-.59 1.66-1.17.2-.57.2-1.07.14-1.17-.06-.1-.22-.16-.46-.28Z"/></svg>Or message me on WhatsApp</a><a class="cv-btn cv-btn--ghost" href="assets/cv/Miranto_Zaenal_Arief_CV.pdf" download="Miranto_Zaenal_Arief_CV.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download CV<small>PDF</small></a></p>
       </div>
       <footer class="foot">
         <span>© 2026 Miranto Zaenal Arief · Pekalongan · <a href="https://www.linkedin.com/in/miranto-zaenal-arief-440467392/" rel="me noopener" target="_blank">LinkedIn</a></span>
