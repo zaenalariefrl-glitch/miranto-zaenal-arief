@@ -211,6 +211,43 @@
     margin: 0; padding: 0.06em 0 0.12em; max-width: 20ch;
   }
 
+  /* A4 prints: polaroid photos from the field */
+  .prints { display: grid; grid-template-columns: 1.25fr 1.25fr 0.75fr; gap: clamp(1.25rem, 3vw, 3rem); margin-top: var(--sc-8); align-items: start; }
+  .print { margin: 0; background: var(--paper); padding: 10px 10px 0; rotate: var(--tilt, 0deg); box-shadow: 0 24px 44px hsl(25 40% 3% / 0.55), 0 2px 6px hsl(25 40% 3% / 0.35); }
+  .print img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  .print--clip img { aspect-ratio: 988 / 1398; object-fit: contain; background: #fff; }
+  .print figcaption { font-family: var(--sc-font-display); font-style: italic; color: var(--paper-ink); font-size: var(--sc-t-sm); padding: 0.7em 0.2em 0.9em; line-height: 1.2; }
+
+  /* =========================================================
+     B2 · SCREENING ROOM. Films and documentary clips.
+     ========================================================= */
+  .screening { background: var(--umber); padding-block: clamp(3.5rem, 7vw, 8rem) var(--sc-section); overflow: hidden; }
+  .screen-head { max-width: 46rem; }
+  .screen-head h2 { margin: 0 0 var(--sc-5); }
+  .film { margin: 0; }
+  .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: var(--sc-r-sm); box-shadow: 0 30px 60px hsl(25 40% 3% / 0.6), 0 0 0 1px color-mix(in oklab, var(--sc-accent) 30%, transparent); }
+  .film--tall video { aspect-ratio: 9 / 16; }
+  .film figcaption { margin-top: var(--sc-4); display: grid; gap: var(--sc-1, 0.25rem); }
+  .film figcaption b { font-family: var(--sc-font-display); font-weight: 400; font-size: var(--sc-t-lg); }
+  .film figcaption span { color: var(--sc-ink-soft); font-size: var(--sc-t-sm); }
+  .film figcaption small { color: var(--gold-soft); font-size: var(--sc-t-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+  .film--feature { margin-top: var(--sc-8); }
+  .films { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.34fr); gap: clamp(1.5rem, 4vw, 4rem); margin-top: var(--sc-8); align-items: start; }
+  .docs { margin-top: var(--sc-8); }
+  .docs h3 { font-size: var(--sc-t-xs); letter-spacing: 0.18em; text-transform: uppercase; color: var(--sc-accent); font-weight: 500; margin: 0 0 var(--sc-4); }
+  .docs-strip { overflow: hidden; margin-inline: calc(var(--sc-gutter) * -1); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .docs-track { display: flex; gap: 14px; width: max-content; animation: docs-roll 90s linear infinite; }
+  .docs-strip:hover .docs-track { animation-play-state: paused; }
+  .docs-track video { width: clamp(9rem, 14vw, 12rem); aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--sc-r-sm); background: #000; flex: none; }
+  @keyframes docs-roll { to { transform: translateX(-50%); } }
+  @media (max-width: 860px) {
+    .prints { grid-template-columns: 1fr 1fr; }
+    .print--clip { grid-column: 1 / -1; width: 60%; justify-self: center; }
+    .films { grid-template-columns: 1fr; }
+    .film--tall { width: min(100%, 22rem); justify-self: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .docs-track { animation: none; } .docs-strip { overflow-x: auto; } }
+
   /* =========================================================
      B1 · THE CLIMB (peak). Largest span, pinned, steps cross.
      ========================================================= */
@@ -257,7 +294,7 @@
   }
 
   /* =========================================================
-     B2 · ARCHIVE. Every record, verifiable.
+     B3 · ARCHIVE. Every record, verifiable.
      ========================================================= */
   .archive { background: var(--sc-canvas); padding-block: clamp(3.5rem, 7vw, 8rem) var(--sc-section); }
   .archive-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--sc-6); }
@@ -448,8 +485,8 @@
           <span lang="id">Peneliti lewat metode, pemimpin lewat praktik, dan baru saja memulai.</span>
         </p>
         <p class="role">
-          <span lang="en">International Management, Universitas Pekalongan. Lead author of the Artificial Illusion of Knowledge (AIK) construct. Founder of Pekalongan Youth Impact. Duta GenRe Indonesia 2024.</span>
-          <span lang="id">Manajemen Internasional, Universitas Pekalongan. Penulis utama konstruk Artificial Illusion of Knowledge (AIK). Pendiri Pekalongan Youth Impact. Duta GenRe Indonesia 2024.</span>
+          <span lang="en">International Management, Universitas Pekalongan. Lead author of the Artificial Illusion of Knowledge (AIK) construct. Duta GenRe Indonesia 2024.</span>
+          <span lang="id">Manajemen Internasional, Universitas Pekalongan. Penulis utama konstruk Artificial Illusion of Knowledge (AIK). Duta GenRe Indonesia 2024.</span>
         </p>
       </div>
       <div class="sleeve-wrap">
@@ -558,7 +595,6 @@
           <h3><span lang="en">Chair, ISR Student Research Unit</span><span lang="id">Ketua UKM ISR</span></h3>
           <p>Interdisciplinary Scientific Research, Universitas Pekalongan</p>
           <ul>
-            <li><b>Pekalongan Youth Impact</b><span lang="en">Founder</span><span lang="id">Pendiri</span></li>
             <li><b><span lang="en">Student Executive Board</span><span lang="id">BEM</span></b><span lang="en">Ministry of Home Affairs, UNIKAL</span><span lang="id">Kementerian Dalam Negeri, UNIKAL</span></li>
             <li><b>GenRe Forum DIY</b><span lang="en">Creative Economy Division</span><span lang="id">Divisi Ekonomi Kreatif</span></li>
             <li><b>Business Law Community, FH UII</b><span lang="en">Human Resource, IPTL Division</span><span lang="id">Human Resource, Divisi IPTL</span></li>
@@ -578,13 +614,21 @@
         <article class="gig">
           <span class="who"><span lang="en">Speaker</span><span lang="id">Pembicara</span></span>
           <h3><span lang="en">Leadership &amp; AI</span><span lang="id">Kepemimpinan &amp; AI</span></h3>
-          <p><span lang="en">National seminar by the Islamic Students Association (HMI): leadership integrity and intellect in the age of AI.</span><span lang="id">Seminar nasional HMI: integritas kepemimpinan dan intelektualitas di era kecerdasan buatan.</span></p>
+          <p><span lang="en">National seminar by the Islamic Students Association (HMI), Komisariat Al-Kindi: leadership integrity and intellect in the age of AI.</span><span lang="id">Seminar nasional HMI Komisariat Al-Kindi: integritas kepemimpinan dan intelektualitas di era kecerdasan buatan.</span></p>
           <ul>
             <li><b>UIN Sunan Kalijaga</b><span lang="en">Gen Z, a resilient generation in the digital era</span><span lang="id">Gen Z, Generasi Tangguh di Era Digitalisasi</span></li>
             <li><b>HUMANIS, Universitas 'Aisyiyah Yogyakarta</b><span lang="en">Entrepreneurial spirit among Gen Z</span><span lang="id">Menumbuhkan jiwa kewirausahaan Gen Z</span></li>
             <li><b>Business Law Community, FH UII</b><span lang="en">Job finding strategy and LinkedIn optimisation</span><span lang="id">Strategi mencari kerja dan optimasi LinkedIn</span></li>
           </ul>
         </article>
+
+        <figure class="gig gig--photo">
+          <img src="assets/img/s-hmi-seminar.webp" width="1054" height="1300" loading="lazy" alt="Miranto receiving a certificate at the HMI seminar, in front of a banner on leadership and AI.">
+          <figcaption class="gig-cap">
+            <span class="who">HMI Al-Kindi</span>
+            <p><span lang="en">Speaker, leadership and AI.</span><span lang="id">Pembicara, kepemimpinan dan AI.</span></p>
+          </figcaption>
+        </figure>
 
         <figure class="gig gig--photo gig--tall">
           <img src="assets/img/03-stage-screen-genre-diy.webp" width="739" height="1600" loading="lazy" alt="Miranto speaking into a microphone on stage, his face projected on a large screen behind him.">
@@ -644,7 +688,7 @@
             <li><b><span lang="en">Cassava cracker MSME</span><span lang="id">UMKM kerupuk singkong</span></b><span><span lang="en">Digital capacity and financial governance to lift performance.</span><span lang="id">Kapasitas digital dan tata kelola keuangan untuk meningkatkan kinerja.</span></span><span class="tag">PKM Berdampak 2026</span></li>
             <li><b><span lang="en">Batik MSMEs, green branding</span><span lang="id">UMKM batik, green branding</span></b><span><span lang="en">Eco-content marketing, then storytelling for sustainability, over two sessions.</span><span lang="id">Eco-content marketing, lalu storytelling for sustainability, dalam dua sesi.</span></span><span class="tag"><span lang="en">Community service programme</span><span lang="id">Program pengabdian masyarakat</span></span></li>
             <li><b><span lang="en">Safina smoked fish</span><span lang="id">Ikan asap Safina</span></b><span><span lang="en">Innovation and digitalisation for competitiveness.</span><span lang="id">Inovasi dan digitalisasi untuk daya saing.</span></span><span class="tag"><span lang="en">Faculty of Economics and Business, UNIKAL</span><span lang="id">FEB UNIKAL</span></span></li>
-            <li><b><span lang="en">Love, Pride, and Understand the Rupiah</span><span lang="id">Cinta, Bangga, Paham Rupiah</span></b><span><span lang="en">Financial literacy outreach with the Pekalongan City Community Learning Center.</span><span lang="id">Edukasi literasi keuangan bersama PKBM Kota Pekalongan.</span></span></li>
+            <li><b><span lang="en">Love, Pride, and Understand the Rupiah</span><span lang="id">Cinta, Bangga, Paham Rupiah</span></b><span><span lang="en">Initiator of a Rupiah literacy class for inclusive learners with SKB Kota Pekalongan, July 2026. Reported by the Pekalongan city government.</span><span lang="id">Penggagas kelas literasi Rupiah untuk peserta didik inklusif bersama SKB Kota Pekalongan, Juli 2026. Diberitakan oleh Pemerintah Kota Pekalongan.</span></span><span class="tag"><span lang="en">Initiator</span><span lang="id">Penggagas</span></span></li>
           </ul>
         </div>
         <div data-sc-in data-sc-stagger="60">
@@ -655,6 +699,12 @@
             <li><b><span lang="en">English tutor</span><span lang="id">Tutor bahasa Inggris</span></b><span><span lang="en">Private lessons for a six-year-old, with original materials built around the learner's own drawing.</span><span lang="id">Les privat untuk anak usia enam tahun, dengan materi orisinal yang dibangun dari gambar si anak sendiri.</span></span></li>
           </ul>
         </div>
+      </div>
+
+      <div class="prints" data-sc-in data-sc-stagger="90">
+        <figure class="print" style="--tilt:-1.5deg"><img src="assets/img/s-cbp-outdoor.webp" width="1500" height="844" loading="lazy" alt="Group photo of the Rupiah literacy class with SKB Kota Pekalongan."><figcaption><span lang="en">SKB Kota Pekalongan, July 2026</span><span lang="id">SKB Kota Pekalongan, Juli 2026</span></figcaption></figure>
+        <figure class="print" style="--tilt:1.2deg"><img src="assets/img/s-batik-pkm.webp" width="1500" height="844" loading="lazy" alt="Community service team with batik MSME owners holding a programme banner."><figcaption><span lang="en">Green branding for batik MSMEs</span><span lang="id">Green branding UMKM batik</span></figcaption></figure>
+        <figure class="print print--clip" style="--tilt:-2deg"><img src="assets/img/s-press-pekalongan.webp" width="988" height="1398" loading="lazy" alt="News report by the Pekalongan city government on the Rupiah literacy class."><figcaption><span lang="en">Pekalongan city news</span><span lang="id">Berita Pemkot Pekalongan</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -730,12 +780,54 @@
     </div>
   </section>
 
-  <!-- B2 · ARCHIVE -->
-  <section id="t06" data-track="B2" data-title-en="The Archive" data-title-id="Arsip" class="archive">
+  <!-- B2 · SCREENING ROOM -->
+  <section id="t06" data-track="B2" data-title-en="Screening Room" data-title-id="Ruang Putar" class="screening">
+    <div class="sc-wrap">
+      <div class="screen-head" data-sc-in data-sc-stagger="70">
+        <span class="track-no">B2 · <span lang="en">Screening room</span><span lang="id">Ruang putar</span></span>
+        <h2 class="sc-display sc-display--lg"><span lang="en">The record, in motion.</span><span lang="id">Rekam jejak, dalam gerak.</span></h2>
+        <p class="sc-body"><span lang="en">The national GenRe recap, two cuts of this portfolio as film, and moments from the field.</span><span lang="id">Rekap GenRe tingkat nasional, dua versi film portofolio ini, dan potongan momen dari lapangan.</span></p>
+      </div>
+
+      <figure class="film film--feature" data-sc-in>
+        <video controls playsinline preload="none" poster="assets/video/impact-film.jpg" src="assets/video/impact-film.mp4"></video>
+        <figcaption>
+          <b><span lang="en">The Impact Film</span><span lang="id">Film Dampak</span></b>
+          <span><span lang="en">GenRe and the economic sector, a recap of the work from 2023 to 2024. 2:44.</span><span lang="id">GenRe dan sektor ekonomi, rekap kerja 2023 sampai 2024. 2:44.</span></span>
+          <small><span lang="en">Video: GenRe Indonesia</span><span lang="id">Video: GenRe Indonesia</span></small>
+        </figcaption>
+      </figure>
+
+      <div class="films" data-sc-in data-sc-stagger="80">
+        <figure class="film">
+          <video controls playsinline preload="none" poster="assets/video/intro-film.jpg" src="assets/video/intro-film.mp4"></video>
+          <figcaption>
+            <b><span lang="en">Portfolio film</span><span lang="id">Film portofolio</span></b>
+            <span><span lang="en">The full record as a vinyl album, side A to side B. 5:40.</span><span lang="id">Seluruh rekam jejak sebagai album piringan hitam, sisi A sampai sisi B. 5:40.</span></span>
+          </figcaption>
+        </figure>
+        <figure class="film film--tall">
+          <video controls playsinline preload="none" poster="assets/video/intro-reels.jpg" src="assets/video/intro-reels.mp4"></video>
+          <figcaption>
+            <b><span lang="en">Reels cut</span><span lang="id">Versi Reels</span></b>
+            <span><span lang="en">Vertical, for the phone. 1:25.</span><span lang="id">Vertikal, untuk layar ponsel. 1:25.</span></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="docs">
+        <h3><span lang="en">Documentary</span><span lang="id">Dokumenter</span></h3>
+        <div class="docs-strip" aria-label="Documentary clips"><div class="docs-track"><video muted loop playsinline preload="none" data-src="assets/video/doc-01.mp4"></video><video muted loop playsinline preload="none" data-src="assets/video/doc-02.mp4"></video><video muted loop playsinline preload="none" data-src="assets/video/doc-03.mp4"></video><video muted loop playsinline preload="none" data-src="assets/video/doc-04.mp4"></video><video muted loop playsinline preload="none" data-src="assets/video/doc-05.mp4"></video><video muted loop playsinline preload="none" data-src="assets/video/doc-06.mp4"></video><video muted loop playsinline preload="none" data-src="assets/video/doc-07.mp4"></video><video muted loop playsinline preload="none" data-src="assets/video/doc-08.mp4"></video><video muted loop playsinline preload="none" data-src="assets/video/doc-09.mp4"></video><video muted loop playsinline preload="none" data-src="assets/video/doc-10.mp4"></video><video muted loop playsinline preload="none" data-src="assets/video/doc-11.mp4"></video><video muted loop playsinline preload="none" data-src="assets/video/doc-12.mp4"></video><video aria-hidden="true" muted loop playsinline preload="none" data-src="assets/video/doc-01.mp4"></video><video aria-hidden="true" muted loop playsinline preload="none" data-src="assets/video/doc-02.mp4"></video><video aria-hidden="true" muted loop playsinline preload="none" data-src="assets/video/doc-03.mp4"></video><video aria-hidden="true" muted loop playsinline preload="none" data-src="assets/video/doc-04.mp4"></video><video aria-hidden="true" muted loop playsinline preload="none" data-src="assets/video/doc-05.mp4"></video><video aria-hidden="true" muted loop playsinline preload="none" data-src="assets/video/doc-06.mp4"></video><video aria-hidden="true" muted loop playsinline preload="none" data-src="assets/video/doc-07.mp4"></video><video aria-hidden="true" muted loop playsinline preload="none" data-src="assets/video/doc-08.mp4"></video><video aria-hidden="true" muted loop playsinline preload="none" data-src="assets/video/doc-09.mp4"></video><video aria-hidden="true" muted loop playsinline preload="none" data-src="assets/video/doc-10.mp4"></video><video aria-hidden="true" muted loop playsinline preload="none" data-src="assets/video/doc-11.mp4"></video><video aria-hidden="true" muted loop playsinline preload="none" data-src="assets/video/doc-12.mp4"></video></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B3 · ARCHIVE -->
+  <section id="t07" data-track="B3" data-title-en="The Archive" data-title-id="Arsip" class="archive">
     <div class="sc-wrap">
       <div class="archive-head" data-sc-in data-sc-stagger="60">
         <div>
-          <span class="track-no">B2 · <span lang="en">Archive</span><span lang="id">Arsip</span></span>
+          <span class="track-no">B3 · <span lang="en">Archive</span><span lang="id">Arsip</span></span>
           <h2 class="sc-display sc-display--lg"><span lang="en">Every record, on file.</span><span lang="id">Semua rekam jejak, terarsip.</span></h2>
         </div>
         <div class="chips" role="group" aria-label="Filter">
@@ -791,11 +883,11 @@
     </div>
   </section>
 
-  <!-- B3 · LINER NOTES (close) -->
-  <section id="t07" data-track="B3" data-title-en="Liner Notes" data-title-id="Catatan Sampul" data-sc-act="pin" data-sc-span="1.1">
+  <!-- B4 · LINER NOTES (close) -->
+  <section id="t08" data-track="B4" data-title-en="Liner Notes" data-title-id="Catatan Sampul" data-sc-act="pin" data-sc-span="1.1">
     <div data-sc-stage class="close-stage">
       <div class="close-inner">
-        <span class="track-no" data-sc-cue="0 1 0 0">B3 · <span lang="en">Liner notes</span><span lang="id">Catatan sampul</span></span>
+        <span class="track-no" data-sc-cue="0 1 0 0">B4 · <span lang="en">Liner notes</span><span lang="id">Catatan sampul</span></span>
         <h2 class="sc-display sc-display--lg" data-sc-cue="0 1 0 0"><span lang="en">Researcher by method, leader by practice, and still just getting started.</span><span lang="id">Peneliti lewat metode, pemimpin lewat praktik, dan baru saja memulai.</span></h2>
         <p class="close-line" data-sc-cue="0 1 0 0"><span lang="en">Next chapter: an academic career as a lecturer. For research, speaking, or collaboration, write to</span><span lang="id">Bab berikutnya: karier akademik sebagai dosen. Untuk riset, undangan bicara, atau kolaborasi, kirim email ke</span> <a href="mailto:zaenalariefrl@gmail.com">zaenalariefrl@gmail.com</a></p>
       </div>
@@ -951,6 +1043,29 @@
     }
     syncPlatterLabel();
   });
+
+  /* ---------- screening room ---------- */
+  var films = Array.prototype.slice.call(document.querySelectorAll('.film video'));
+  films.forEach(function (v) {
+    v.addEventListener('play', function () {
+      films.forEach(function (o) { if (o !== v) o.pause(); });
+      if (playing) { fade(0, 400, function () { music.pause(); }); playing = false; syncPlatterLabel(); }
+    });
+  });
+  var strip = document.querySelector('.docs-strip');
+  if (strip && 'IntersectionObserver' in window) {
+    var clips = strip.querySelectorAll('video');
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        clips.forEach(function (v) {
+          if (e.isIntersecting) {
+            if (!v.src) v.src = v.dataset.src;
+            if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          } else v.pause();
+        });
+      });
+    }, { rootMargin: '200px 0px' }).observe(strip);
+  }
 
   function frame(t) {
     var dt = Math.min(0.05, (t - last) / 1000); last = t;
