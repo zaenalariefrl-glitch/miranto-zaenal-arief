@@ -7,6 +7,7 @@ on:
     paths:
       - "src/**"
       - "tools/build_pages.py"
+      - ".github/workflows/build-pages.yml"
   workflow_dispatch:
 
 permissions:
