@@ -1,0 +1,17 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #board { position: absolute; left: 126px; top: 80px; width: 1668px; height: 920px; border-radius: 10px; background: #1b2846; box-shadow: 0 40px 90px rgba(0,0,0,0.55); }
+    .pg { position: absolute; top: 90px; width: 820px; height: 900px; background-size: 100% 100%; }
+    #pl { left: 140px; background-image: url("assets/img/paper-l.jpg"); }
+    #pr { left: 960px; background-image: url("assets/img/paper-r.jpg"); }
+  </style>
+  <div id="root" data-composition-id="book" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="board"></div><div class="pg" id="pl"></div><div class="pg" id="pr"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#board", { opacity: 1 }, 0);
+    window.__timelines["book"] = tl;
+  </script>
+</template>

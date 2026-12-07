@@ -1,0 +1,52 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .lp { position: absolute; left: 140px; top: 90px; width: 820px; height: 900px; }
+    .rp { position: absolute; left: 960px; top: 90px; width: 820px; height: 900px; padding: 120px 96px 0 92px; }
+    .kick { font: 600 28px/1 "Geist"; letter-spacing: 0.2em; text-transform: uppercase; color: #7a5d22; }
+    .ttl { margin-top: 26px; font: italic 400 78px/1.0 "Fraunces"; letter-spacing: -0.02em; color: #1f2a44; }
+    .body { margin-top: 40px; font: 400 35px/1.48 "Fraunces"; color: #3a3226; }
+    .body .cap { float: left; font: italic 400 124px/0.8 "Fraunces"; color: #8c6a2a; margin: 10px 16px 0 -4px; }
+    .detail { margin-top: 34px; padding-top: 20px; border-top: 2px solid rgba(180,138,62,0.45); font: 500 28px/1.4 "Geist"; color: #4d4438; letter-spacing: 0.02em; }
+    .folio { position: absolute; bottom: 44px; left: 0; right: 0; text-align: center; font: italic 400 28px/1 "Fraunces"; color: #5e5242; }
+    .lfolio { position: absolute; left: 140px; top: 90px; width: 820px; height: 900px; }
+    .wash { position: absolute; overflow: hidden; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+    .wash.blob { -webkit-mask-image: url("assets/img/wash-mask.png"); mask-image: url("assets/img/wash-mask.png"); }
+    .wash.rect { -webkit-mask-image: url("assets/img/wash-rect.png"); mask-image: url("assets/img/wash-rect.png"); }
+    .wash.tall { -webkit-mask-image: url("assets/img/wash-tall.png"); mask-image: url("assets/img/wash-tall.png"); }
+    .wash img, .wash video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .splash { position: absolute; display: block; }
+    .letter { position: absolute; background: #fffdf8; padding: 10px; box-shadow: 0 14px 30px rgba(40,30,20,0.28), 0 2px 4px rgba(40,30,20,0.2); }
+    .letter img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .tape { position: absolute; width: 120px; height: 34px; background: rgba(214,196,150,0.62); }
+    .note { position: absolute; font: italic 400 30px/1.25 "Fraunces"; color: #1f2a44; }
+    .note b { font: 600 28px/1 "Geist"; letter-spacing: 0.14em; text-transform: uppercase; color: #7a5d22; display: block; margin-bottom: 8px; font-style: normal; }
+    .poly { position: absolute; background: #fffdf8; padding: 10px 10px 40px; box-shadow: 0 14px 30px rgba(40,30,20,0.3); }
+    .poly video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #e-logo { position: absolute; left: 160px; top: 300px; width: 500px; }
+    .ttl.big { font-size: 140px; margin-top: 40px; }
+  </style>
+  <div id="root" data-composition-id="ending" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div class="lp" id="ending-left">
+      <img class="splash art" src="assets/img/splash-gold.png" style="left:90px; top:120px; width:640px; height:640px" alt="">
+      <img class="art" id="e-logo" src="assets/img/mza-navy.svg" alt="MZA monogram">
+    </div>
+    <div class="rp" id="ending-right" style="padding-top:170px">
+      <p class="kick">Epilogue</p>
+      <h2 class="ttl big">The End</h2>
+      <p class="body" style="margin-top:20px; font-style:italic">... for now.</p>
+      <p class="detail">Read the full story<br><span style="color:#1f2a44">zaenalariefrl-glitch.github.io/<br>miranto-zaenal-arief</span></p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ending-left .splash", { opacity: 0, scale: 0.8 }, { opacity: 0.85, scale: 1, duration: 1.3, ease: "power2.out" }, 0.55);
+    tl.fromTo("#e-logo", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power2.out" }, 0.9);
+    tl.fromTo("#ending-right > *", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.4, ease: "power2.out" }, 1.2);
+    tl.to("#ending-right .ttl", { scale: 1.02, duration: 5, ease: "none", transformOrigin: "0% 50%" }, 3.0);
+    window.__timelines["ending"] = tl;
+  </script>
+</template>

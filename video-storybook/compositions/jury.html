@@ -1,0 +1,58 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .lp { position: absolute; left: 140px; top: 90px; width: 820px; height: 900px; }
+    .rp { position: absolute; left: 960px; top: 90px; width: 820px; height: 900px; padding: 120px 96px 0 92px; }
+    .kick { font: 600 28px/1 "Geist"; letter-spacing: 0.2em; text-transform: uppercase; color: #7a5d22; }
+    .ttl { margin-top: 26px; font: italic 400 78px/1.0 "Fraunces"; letter-spacing: -0.02em; color: #1f2a44; }
+    .body { margin-top: 40px; font: 400 35px/1.48 "Fraunces"; color: #3a3226; }
+    .body .cap { float: left; font: italic 400 124px/0.8 "Fraunces"; color: #8c6a2a; margin: 10px 16px 0 -4px; }
+    .detail { margin-top: 34px; padding-top: 20px; border-top: 2px solid rgba(180,138,62,0.45); font: 500 28px/1.4 "Geist"; color: #4d4438; letter-spacing: 0.02em; }
+    .folio { position: absolute; bottom: 44px; left: 0; right: 0; text-align: center; font: italic 400 28px/1 "Fraunces"; color: #5e5242; }
+    .lfolio { position: absolute; left: 140px; top: 90px; width: 820px; height: 900px; }
+    .wash { position: absolute; overflow: hidden; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+    .wash.blob { -webkit-mask-image: url("assets/img/wash-mask.png"); mask-image: url("assets/img/wash-mask.png"); }
+    .wash.rect { -webkit-mask-image: url("assets/img/wash-rect.png"); mask-image: url("assets/img/wash-rect.png"); }
+    .wash.tall { -webkit-mask-image: url("assets/img/wash-tall.png"); mask-image: url("assets/img/wash-tall.png"); }
+    .wash img, .wash video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .splash { position: absolute; display: block; }
+    .letter { position: absolute; background: #fffdf8; padding: 10px; box-shadow: 0 14px 30px rgba(40,30,20,0.28), 0 2px 4px rgba(40,30,20,0.2); }
+    .letter img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .tape { position: absolute; width: 120px; height: 34px; background: rgba(214,196,150,0.62); }
+    .note { position: absolute; font: italic 400 30px/1.25 "Fraunces"; color: #1f2a44; }
+    .note b { font: 600 28px/1 "Geist"; letter-spacing: 0.14em; text-transform: uppercase; color: #7a5d22; display: block; margin-bottom: 8px; font-style: normal; }
+    .poly { position: absolute; background: #fffdf8; padding: 10px 10px 40px; box-shadow: 0 14px 30px rgba(40,30,20,0.3); }
+    .poly video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #j-l1 { rotate: -2.5deg; }
+  </style>
+  <div data-hf-id="hf-7e4j" id="root" data-composition-id="jury" data-width="1920" data-height="1080" data-layout-allow-overlap="">
+    <div data-hf-id="hf-x3ec" class="lp" id="jury-left">
+      <img data-hf-id="hf-8qij" class="splash art" id="j-sp1" src="assets/img/splash-sage.png" style="left:260px; top:60px; width:560px; height:560px" alt="">
+      <div data-hf-id="hf-jvkm" class="wash blob art" id="j-pic" style="left:110px; top:70px; width:470px; height:590px"><img data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0,&quot;contrast&quot;:0,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:1,&quot;kuwaharaRadius&quot;:0.3,&quot;kuwaharaSharpness&quot;:0.3,&quot;kuwaharaSaturation&quot;:0.55},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-jokc" class="paint" src="assets/img/s-headshot.webp" alt="Portrait of Miranto smiling"></div>
+      <div data-hf-id="hf-srh0" class="letter art" id="j-l1" style="left:360px; top:560px; width:400px; height:300px"><img data-hf-id="hf-6of8" src="assets/img/cert-juri-duta-budaya-diy-2026.webp" alt="Jury certificate, Duta Budaya DIY"><span data-hf-id="hf-c5xh" class="tape" style="left:140px; top:-16px"></span></div>
+      <p data-hf-id="hf-lzcn" class="folio">21</p>
+    </div>
+    <div data-hf-id="hf-jhp1" class="rp" id="jury-right">
+      <p data-hf-id="hf-8l1p" class="kick">Chapter Ten</p>
+      <h2 data-hf-id="hf-zwk0" class="ttl">From Contestant to Judge</h2>
+      <p data-hf-id="hf-o16d" class="body"><span data-hf-id="hf-oo56" class="cap">I</span>n 2026 he sat on the other side of the table, as a judge for Duta Budaya DIY. And the story is still being written.</p>
+      <p data-hf-id="hf-vm12" class="detail">Jury, 7th generation Duta Budaya DIY<br data-hf-id="hf-x5px">16 November 2025 to 13 February 2026</p>
+      <p data-hf-id="hf-ll1m" class="folio">22</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the illustration paints in after the page lands
+    tl.fromTo("#jury-left .splash", { opacity: 0, scale: 0.82 }, { opacity: 0.9, scale: 1, duration: 1.2, stagger: 0.18, ease: "power2.out" }, 0.55);
+    tl.fromTo("#jury-left .art:not(.splash)", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 1.1, stagger: 0.28, ease: "power2.out" }, 0.8);
+    tl.to("#jury-left .wash", { scale: 1.03, duration: 5.90, ease: "none" }, 1.9);
+    // the words are written in, line by line
+    tl.fromTo("#jury-right > *", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.32, ease: "power2.out" }, 1.0);
+    // everything lifts off the paper just before the page turns
+    tl.to(["#jury-left > *", "#jury-right > *"], { opacity: 0, duration: 0.35, ease: "power1.in" }, 7.60);
+    window.__timelines["jury"] = tl;
+  </script>
+</template>

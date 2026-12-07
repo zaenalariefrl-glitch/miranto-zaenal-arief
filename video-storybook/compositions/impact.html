@@ -1,0 +1,57 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .lp { position: absolute; left: 140px; top: 90px; width: 820px; height: 900px; }
+    .rp { position: absolute; left: 960px; top: 90px; width: 820px; height: 900px; padding: 120px 96px 0 92px; }
+    .kick { font: 600 28px/1 "Geist"; letter-spacing: 0.2em; text-transform: uppercase; color: #7a5d22; }
+    .ttl { margin-top: 26px; font: italic 400 78px/1.0 "Fraunces"; letter-spacing: -0.02em; color: #1f2a44; }
+    .body { margin-top: 40px; font: 400 35px/1.48 "Fraunces"; color: #3a3226; }
+    .body .cap { float: left; font: italic 400 124px/0.8 "Fraunces"; color: #8c6a2a; margin: 10px 16px 0 -4px; }
+    .detail { margin-top: 34px; padding-top: 20px; border-top: 2px solid rgba(180,138,62,0.45); font: 500 28px/1.4 "Geist"; color: #4d4438; letter-spacing: 0.02em; }
+    .folio { position: absolute; bottom: 44px; left: 0; right: 0; text-align: center; font: italic 400 28px/1 "Fraunces"; color: #5e5242; }
+    .lfolio { position: absolute; left: 140px; top: 90px; width: 820px; height: 900px; }
+    .wash { position: absolute; overflow: hidden; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+    .wash.blob { -webkit-mask-image: url("assets/img/wash-mask.png"); mask-image: url("assets/img/wash-mask.png"); }
+    .wash.rect { -webkit-mask-image: url("assets/img/wash-rect.png"); mask-image: url("assets/img/wash-rect.png"); }
+    .wash.tall { -webkit-mask-image: url("assets/img/wash-tall.png"); mask-image: url("assets/img/wash-tall.png"); }
+    .wash img, .wash video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .splash { position: absolute; display: block; }
+    .letter { position: absolute; background: #fffdf8; padding: 10px; box-shadow: 0 14px 30px rgba(40,30,20,0.28), 0 2px 4px rgba(40,30,20,0.2); }
+    .letter img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .tape { position: absolute; width: 120px; height: 34px; background: rgba(214,196,150,0.62); }
+    .note { position: absolute; font: italic 400 30px/1.25 "Fraunces"; color: #1f2a44; }
+    .note b { font: 600 28px/1 "Geist"; letter-spacing: 0.14em; text-transform: uppercase; color: #7a5d22; display: block; margin-bottom: 8px; font-style: normal; }
+    .poly { position: absolute; background: #fffdf8; padding: 10px 10px 40px; box-shadow: 0 14px 30px rgba(40,30,20,0.3); }
+    .poly video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="impact" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div class="lp" id="impact-left">
+      <img class="splash art" id="i-sp1" src="assets/img/splash-blue.png" style="left:60px; top:160px; width:700px; height:600px" alt="">
+      <div class="wash rect art" id="i-frame" style="left:60px; top:230px; width:700px; height:400px"><video id="i-vid" class="clip" src="assets/video/impact-excerpt.mp4" muted playsinline data-start="0.5" data-duration="9.5" data-track-index="2"></video></div>
+      <p class="note art" id="i-n1" style="left:70px; top:670px; font-size:30px">Kena GenRe, Yogyakarta<br><span style="font:500 28px Geist; letter-spacing:.1em; text-transform:uppercase; color:#7a5d22">Film: GenRe Indonesia</span></p>
+      <p class="folio">17</p>
+    </div>
+    <div class="rp" id="impact-right">
+      <p class="kick">Chapter Eight</p>
+      <h2 class="ttl">What the Sash Was For</h2>
+      <p class="body"><span class="cap">T</span>he sash was never the ending. It was for the young people, the marginal groups and the small enterprises the programme reached.</p>
+      <p class="detail">From The Impact Film, GenRe 2023 to 2024<br>Film: GenRe Indonesia</p>
+      <p class="folio">18</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the illustration paints in after the page lands
+    tl.fromTo("#impact-left .splash", { opacity: 0, scale: 0.82 }, { opacity: 0.9, scale: 1, duration: 1.2, stagger: 0.18, ease: "power2.out" }, 0.55);
+    tl.fromTo("#impact-left .art:not(.splash)", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 1.1, stagger: 0.28, ease: "power2.out" }, 0.8);
+    tl.to("#impact-left .wash", { scale: 1.03, duration: 7.40, ease: "none" }, 1.9);
+    // the words are written in, line by line
+    tl.fromTo("#impact-right > *", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.32, ease: "power2.out" }, 1.0);
+    // everything lifts off the paper just before the page turns
+    tl.to(["#impact-left > *", "#impact-right > *"], { opacity: 0, duration: 0.35, ease: "power1.in" }, 9.10);
+    window.__timelines["impact"] = tl;
+  </script>
+</template>

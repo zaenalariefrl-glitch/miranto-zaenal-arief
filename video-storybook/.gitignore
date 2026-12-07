@@ -1,0 +1,9 @@
+node_modules/
+.hyperframes/
+/*.mp4
+renders/
+work-*/
+.*.hf-transaction-*/
+.media/
+render.log
+snapshots/

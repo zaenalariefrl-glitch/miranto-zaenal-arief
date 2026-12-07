@@ -1,0 +1,58 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .lp { position: absolute; left: 140px; top: 90px; width: 820px; height: 900px; }
+    .rp { position: absolute; left: 960px; top: 90px; width: 820px; height: 900px; padding: 120px 96px 0 92px; }
+    .kick { font: 600 28px/1 "Geist"; letter-spacing: 0.2em; text-transform: uppercase; color: #7a5d22; }
+    .ttl { margin-top: 26px; font: italic 400 78px/1.0 "Fraunces"; letter-spacing: -0.02em; color: #1f2a44; }
+    .body { margin-top: 40px; font: 400 35px/1.48 "Fraunces"; color: #3a3226; }
+    .body .cap { float: left; font: italic 400 124px/0.8 "Fraunces"; color: #8c6a2a; margin: 10px 16px 0 -4px; }
+    .detail { margin-top: 34px; padding-top: 20px; border-top: 2px solid rgba(180,138,62,0.45); font: 500 28px/1.4 "Geist"; color: #4d4438; letter-spacing: 0.02em; }
+    .folio { position: absolute; bottom: 44px; left: 0; right: 0; text-align: center; font: italic 400 28px/1 "Fraunces"; color: #5e5242; }
+    .lfolio { position: absolute; left: 140px; top: 90px; width: 820px; height: 900px; }
+    .wash { position: absolute; overflow: hidden; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+    .wash.blob { -webkit-mask-image: url("assets/img/wash-mask.png"); mask-image: url("assets/img/wash-mask.png"); }
+    .wash.rect { -webkit-mask-image: url("assets/img/wash-rect.png"); mask-image: url("assets/img/wash-rect.png"); }
+    .wash.tall { -webkit-mask-image: url("assets/img/wash-tall.png"); mask-image: url("assets/img/wash-tall.png"); }
+    .wash img, .wash video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .splash { position: absolute; display: block; }
+    .letter { position: absolute; background: #fffdf8; padding: 10px; box-shadow: 0 14px 30px rgba(40,30,20,0.28), 0 2px 4px rgba(40,30,20,0.2); }
+    .letter img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .tape { position: absolute; width: 120px; height: 34px; background: rgba(214,196,150,0.62); }
+    .note { position: absolute; font: italic 400 30px/1.25 "Fraunces"; color: #1f2a44; }
+    .note b { font: 600 28px/1 "Geist"; letter-spacing: 0.14em; text-transform: uppercase; color: #7a5d22; display: block; margin-bottom: 8px; font-style: normal; }
+    .poly { position: absolute; background: #fffdf8; padding: 10px 10px 40px; box-shadow: 0 14px 30px rgba(40,30,20,0.3); }
+    .poly video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #c-l1 { rotate: 4deg; }
+  </style>
+  <div data-hf-id="hf-25oo" id="root" data-composition-id="crown" data-width="1920" data-height="1080" data-layout-allow-overlap="">
+    <div data-hf-id="hf-vrpj" class="lp" id="crown-left">
+      <img data-hf-id="hf-zee8" class="splash art" id="c-sp1" src="assets/img/splash-gold.png" style="left:40px; top:60px; width:600px; height:600px" alt="">
+      <div data-hf-id="hf-1luh" class="wash blob art" id="c-pic" style="left:80px; top:80px; width:560px; height:700px"><img data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0,&quot;contrast&quot;:0,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:1,&quot;kuwaharaRadius&quot;:0.3,&quot;kuwaharaSharpness&quot;:0.3,&quot;kuwaharaSaturation&quot;:0.55},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-w8ci" class="paint" src="assets/img/05-genre-diy-2023-tamansari.webp" alt="Duta GenRe DIY 2023 sashes at Tamansari"></div>
+      <div data-hf-id="hf-bdxe" class="letter art" id="c-l1" style="left:560px; top:430px; width:220px; height:350px"><img data-hf-id="hf-ju73" src="assets/img/cert-gubernur-diy-genre-mahasiswa-2023.webp" alt="Governor's charter, 2023"><span data-hf-id="hf-zowf" class="tape" style="left:50px; top:-16px"></span></div>
+      <p data-hf-id="hf-i2ya" class="folio">13</p>
+    </div>
+    <div data-hf-id="hf-bpy4" class="rp" id="crown-right">
+      <p data-hf-id="hf-xj86" class="kick">Chapter Six</p>
+      <h2 data-hf-id="hf-yfph" class="ttl">The First Crown</h2>
+      <p data-hf-id="hf-jymb" class="body"><span data-hf-id="hf-oo56" class="cap">I</span>n Yogyakarta, the city of the Sultan, he won first place as Duta GenRe DIY, and the Sultan himself signed his charter.</p>
+      <p data-hf-id="hf-5r4u" class="detail">2023 · Juara 1 Putra, Duta GenRe DIY<br data-hf-id="hf-x5px">Governor's charter, Hamengku Buwono X</p>
+      <p data-hf-id="hf-k2hf" class="folio">14</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the illustration paints in after the page lands
+    tl.fromTo("#crown-left .splash", { opacity: 0, scale: 0.82 }, { opacity: 0.9, scale: 1, duration: 1.2, stagger: 0.18, ease: "power2.out" }, 0.55);
+    tl.fromTo("#crown-left .art:not(.splash)", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 1.1, stagger: 0.28, ease: "power2.out" }, 0.8);
+    tl.to("#crown-left .wash", { scale: 1.03, duration: 6.40, ease: "none" }, 1.9);
+    // the words are written in, line by line
+    tl.fromTo("#crown-right > *", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.32, ease: "power2.out" }, 1.0);
+    // everything lifts off the paper just before the page turns
+    tl.to(["#crown-left > *", "#crown-right > *"], { opacity: 0, duration: 0.35, ease: "power1.in" }, 8.10);
+    window.__timelines["crown"] = tl;
+  </script>
+</template>

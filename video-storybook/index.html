@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0b1426; }
+      #root { width: 100%; height: 100%; position: relative; }
+      #sky { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="107" data-width="1920" data-height="1080">
+      <img id="sky" class="clip" src="assets/img/sky.jpg" alt="" data-start="0" data-duration="107" data-track-index="0">
+      <div id="h-cover" data-composition-id="cover" data-composition-src="compositions/cover.html" data-start="0" data-duration="8" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-book" data-composition-id="book" data-composition-src="compositions/book.html" data-start="7.5" data-duration="99.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-once" data-composition-id="once" data-composition-src="compositions/once.html" data-start="7.5" data-duration="9" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-question" data-composition-id="question" data-composition-src="compositions/question.html" data-start="16.5" data-duration="9" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-stages" data-composition-id="stages" data-composition-src="compositions/stages.html" data-start="25.5" data-duration="9" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-ground" data-composition-id="ground" data-composition-src="compositions/ground.html" data-start="34.5" data-duration="9" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-steps" data-composition-id="steps" data-composition-src="compositions/steps.html" data-start="43.5" data-duration="9" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-crown" data-composition-id="crown" data-composition-src="compositions/crown.html" data-start="52.5" data-duration="9" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-sash" data-composition-id="sash" data-composition-src="compositions/sash.html" data-start="61.5" data-duration="10" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-impact" data-composition-id="impact" data-composition-src="compositions/impact.html" data-start="71.5" data-duration="10" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-docs" data-composition-id="docs" data-composition-src="compositions/docs.html" data-start="81.5" data-duration="8.5" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-jury" data-composition-id="jury" data-composition-src="compositions/jury.html" data-start="90" data-duration="8.5" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-ending" data-composition-id="ending" data-composition-src="compositions/ending.html" data-start="98.5" data-duration="8.5" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-turn0" data-composition-id="turn0" data-composition-src="compositions/turn0.html" data-start="7" data-duration="1" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-turn1" data-composition-id="turn1" data-composition-src="compositions/turn1.html" data-start="16" data-duration="1" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-turn2" data-composition-id="turn2" data-composition-src="compositions/turn2.html" data-start="25" data-duration="1" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-turn3" data-composition-id="turn3" data-composition-src="compositions/turn3.html" data-start="34" data-duration="1" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-turn4" data-composition-id="turn4" data-composition-src="compositions/turn4.html" data-start="43" data-duration="1" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-turn5" data-composition-id="turn5" data-composition-src="compositions/turn5.html" data-start="52" data-duration="1" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-turn6" data-composition-id="turn6" data-composition-src="compositions/turn6.html" data-start="61" data-duration="1" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-turn7" data-composition-id="turn7" data-composition-src="compositions/turn7.html" data-start="71" data-duration="1" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-turn8" data-composition-id="turn8" data-composition-src="compositions/turn8.html" data-start="81" data-duration="1" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-turn9" data-composition-id="turn9" data-composition-src="compositions/turn9.html" data-start="89.5" data-duration="1" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-turn10" data-composition-id="turn10" data-composition-src="compositions/turn10.html" data-start="98" data-duration="1" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="sfx-turn0" class="clip" src="assets/sfx/page-turn.mp3" data-start="7.08" data-duration="0.57" data-track-index="6" data-volume="0.55"></audio>
+      <audio id="sfx-turn1" class="clip" src="assets/sfx/page-turn.mp3" data-start="16.08" data-duration="0.57" data-track-index="7" data-volume="0.55"></audio>
+      <audio id="sfx-turn2" class="clip" src="assets/sfx/page-turn.mp3" data-start="25.08" data-duration="0.57" data-track-index="6" data-volume="0.55"></audio>
+      <audio id="sfx-turn3" class="clip" src="assets/sfx/page-turn.mp3" data-start="34.08" data-duration="0.57" data-track-index="7" data-volume="0.55"></audio>
+      <audio id="sfx-turn4" class="clip" src="assets/sfx/page-turn.mp3" data-start="43.08" data-duration="0.57" data-track-index="6" data-volume="0.55"></audio>
+      <audio id="sfx-turn5" class="clip" src="assets/sfx/page-turn.mp3" data-start="52.08" data-duration="0.57" data-track-index="7" data-volume="0.55"></audio>
+      <audio id="sfx-turn6" class="clip" src="assets/sfx/page-turn.mp3" data-start="61.08" data-duration="0.57" data-track-index="6" data-volume="0.55"></audio>
+      <audio id="sfx-turn7" class="clip" src="assets/sfx/page-turn.mp3" data-start="71.08" data-duration="0.57" data-track-index="7" data-volume="0.55"></audio>
+      <audio id="sfx-turn8" class="clip" src="assets/sfx/page-turn.mp3" data-start="81.08" data-duration="0.57" data-track-index="6" data-volume="0.55"></audio>
+      <audio id="sfx-turn9" class="clip" src="assets/sfx/page-turn.mp3" data-start="89.58" data-duration="0.57" data-track-index="7" data-volume="0.55"></audio>
+      <audio id="sfx-turn10" class="clip" src="assets/sfx/page-turn.mp3" data-start="98.08" data-duration="0.57" data-track-index="6" data-volume="0.55"></audio>
+      <audio id="sfx-open" class="clip" src="assets/sfx/page-turn.mp3" data-start="3.75" data-duration="0.57" data-track-index="8" data-volume="0.6"></audio>
+      <audio id="sfx-land" class="clip" src="assets/sfx/book-thump.mp3" data-start="5.15" data-duration="1.2" data-track-index="9" data-volume="0.55"></audio>
+      <audio id="sfx-sash" class="clip" src="assets/sfx/chime.mp3" data-start="62.60" data-duration="2.5" data-track-index="8" data-volume="0.35"></audio>
+      <audio id="sfx-end" class="clip" src="assets/sfx/chime.mp3" data-start="99.80" data-duration="2.5" data-track-index="9" data-volume="0.35"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#sky", { x: -20, scale: 1.0 }, { x: 20, scale: 1.04, duration: 107, ease: "none" }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

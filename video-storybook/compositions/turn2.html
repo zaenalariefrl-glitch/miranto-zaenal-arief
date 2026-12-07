@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 2600px; }
+    #leaf { position: absolute; left: 960px; top: 90px; width: 820px; height: 900px; transform-origin: 0% 50%; transform-style: preserve-3d; }
+    .side { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-size: 100% 100%; }
+    #lf { background-image: url("assets/img/paper-r.jpg"); }
+    #lb { background-image: url("assets/img/paper-l.jpg"); transform: rotateY(180deg); }
+    .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,24,16,0.35), rgba(30,24,16,0) 60%); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="turn2" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="leaf"><div class="side" id="lf"><div class="shade" id="sf"></div></div><div class="side" id="lb"><div class="shade" id="sb"></div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#leaf", { rotationY: 0 }, { rotationY: -180, duration: 0.95, ease: "power2.inOut" }, 0.02);
+    tl.fromTo("#sf", { opacity: 0 }, { opacity: 1, duration: 0.47, ease: "power1.in" }, 0.02);
+    tl.fromTo("#sb", { opacity: 1 }, { opacity: 0, duration: 0.47, ease: "power1.out" }, 0.5);
+    window.__timelines["turn2"] = tl;
+  </script>
+</template>
